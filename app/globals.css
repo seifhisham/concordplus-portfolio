@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-switzer), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-serif: var(--font-gelasio), Georgia, serif;
+
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-mist: #f2f2f2;
+  --color-coal: #131313;
+  --color-coal-2: #1f1f1f;
+  --color-muted: #8a8a8a;
+  --color-muted-2: #6e6e6e;
+  --color-line: #dedede;
+  /* Concord Plus brand orange (from the logo) */
+  --color-accent: #fa8530;
+  --color-accent-deep: #e8711b;
+  --color-live: #127a37;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Small mono uppercase label used everywhere in the design */
+.mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Display headings: tight Switzer */
+.display {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+/* Ruler tick strip (hero + footer CTA) */
+.ruler {
+  height: 14px;
+  background-image:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 100px),
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10px);
+  background-size: 100% 14px, 100% 6px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  opacity: 0.35;
+}
+
+/* Infinite logo marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* Native select styling for the contact form */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23ffffff99' stroke-width='1.5'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+}
+select option {
+  color: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .pulse-dot { animation: none; }
 }
