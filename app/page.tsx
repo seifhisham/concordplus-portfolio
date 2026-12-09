@@ -4,11 +4,13 @@ import Executed from "@/components/Executed";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import Highlights from "@/components/Highlights";
 import Nav from "@/components/Nav";
 import Partners from "@/components/Partners";
 import Process from "@/components/Process";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
+import SiteWork from "@/components/SiteWork";
 import { company } from "@/lib/content";
 
 export default function Home() {
@@ -17,12 +19,14 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <Highlights />
         <Partners />
         <About />
         <Services />
         <Projects />
         <Process />
         <Executed />
+        <SiteWork />
         <Faq />
         <Contact />
       </main>

@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { company, nav } from "@/lib/content";
+import AnimatedLogo from "./AnimatedLogo";
 import { ArrowButton } from "./ui";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -41,16 +41,9 @@ export default function Nav() {
         <a
           href="#home"
           aria-label="Concord Plus — home"
-          className="flex h-12 items-center rounded-[6px] bg-coal/85 px-3.5 backdrop-blur-md"
+          className="flex h-16 shrink-0 items-center rounded-[6px] bg-coal/85 px-3.5 backdrop-blur-md"
         >
-          <Image
-            src="/images/logo/logo-white-compact.png"
-            alt="Concord Plus"
-            width={400}
-            height={161}
-            className="h-7 w-auto"
-            preload
-          />
+          <AnimatedLogo size={120} />
         </a>
 
         <div className="flex items-center gap-2">

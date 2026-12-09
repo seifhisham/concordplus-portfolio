@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ceo, process } from "@/lib/content";
+import { ceo, emaarVillaStat, process } from "@/lib/content";
 import { Counter, FadeUp, ParallaxLayer, WordReveal } from "./motion";
 import { Chip } from "./ui";
 
@@ -53,9 +53,10 @@ export default function Process() {
         <div className="relative flex min-h-[720px] flex-col justify-end gap-10 px-4 pb-10 pt-24 md:px-5 lg:flex-row lg:items-end lg:justify-between">
           <FadeUp>
             <p className="flex items-start text-[clamp(6rem,14vw,12rem)] font-medium leading-[0.8] tracking-[-0.06em]">
-              <Counter to={12} />
+              <Counter to={emaarVillaStat.value} />
+              <span className="text-[0.4em] leading-none text-accent">{emaarVillaStat.suffix}</span>
             </p>
-            <p className="mono mt-4 text-white/70">Villas finished for Emaar Misr</p>
+            <p className="mono mt-4 text-white/70">{emaarVillaStat.label}</p>
           </FadeUp>
 
           <FadeUp delay={0.15} className="w-full max-w-[520px]">

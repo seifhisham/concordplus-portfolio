@@ -24,6 +24,7 @@ export function WordReveal({
   delay = 0,
   stagger = 0.045,
   immediate = false,
+  ready = true,
 }: {
   parts: { text: string; className?: string; br?: boolean }[];
   as?: ElementType;
@@ -31,12 +32,13 @@ export function WordReveal({
   delay?: number;
   stagger?: number;
   immediate?: boolean;
+  ready?: boolean;
 }) {
   const Tag = as;
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const reduce = useReducedMotion();
-  const show = immediate || inView;
+  const show = ready && (immediate || inView);
   let i = 0;
 
   return (
@@ -73,6 +75,7 @@ export function FadeUp({
   delay = 0,
   y = 24,
   immediate = false,
+  ready = true,
   as = "div",
 }: {
   children: ReactNode;
@@ -80,6 +83,7 @@ export function FadeUp({
   delay?: number;
   y?: number;
   immediate?: boolean;
+  ready?: boolean;
   as?: "div" | "li" | "article" | "span";
 }) {
   const reduce = useReducedMotion();
@@ -89,7 +93,7 @@ export function FadeUp({
     <Comp
       className={className}
       initial={reduce ? false : { opacity: 0, y }}
-      {...(immediate ? { animate: vis } : { whileInView: vis })}
+      {...(immediate ? { animate: ready ? vis : undefined } : { whileInView: ready ? vis : undefined })}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       transition={{ duration: 0.8, ease: EASE, delay }}
     >
@@ -100,39 +104,51 @@ export function FadeUp({
 
 const defaultFormat = (n: number) => Math.round(n).toLocaleString("en-US");
 
-/** Number that counts up from 0 when it enters the viewport. */
+/** Number that settles at its final value when the count finishes or leaves view. */
 export function Counter({
   to,
+  from = 0,
+  suffix = "",
   duration = 1.8,
   className = "",
   format = defaultFormat,
 }: {
   to: number;
+  from?: number;
+  suffix?: string;
   duration?: number;
   className?: string;
   format?: (n: number) => string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
+  const animatedValue = useRef<number | null>(null);
+  const inView = useInView(ref, { amount: "all" });
   const reduce = useReducedMotion();
+  const finalText = `${format(to)}${suffix}`;
 
   // Writes straight to the DOM node so counting doesn't re-render React.
   useEffect(() => {
-    if (!inView || !ref.current) return;
+    if (!inView || reduce || !ref.current || animatedValue.current === to) return;
+    animatedValue.current = to;
     const node = ref.current;
-    const controls = animate(0, to, {
-      duration: reduce ? 0 : duration,
+    const controls = animate(from, to, {
+      duration,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (v) => {
-        node.textContent = format(v);
+        node.textContent = `${format(v)}${suffix}`;
       },
+      onComplete: () => { node.textContent = finalText; },
     });
-    return () => controls.stop();
-  }, [inView, to, duration, reduce, format]);
+    return () => {
+      controls.stop();
+      node.textContent = finalText;
+    };
+  }, [inView, to, from, suffix, duration, reduce, format, finalText]);
 
   return (
-    <span ref={ref} className={`tabular-nums ${className}`}>
-      {format(0)}
+    <span className={`tabular-nums ${className}`}>
+      <span className="sr-only">{finalText}</span>
+      <span ref={ref} aria-hidden="true">{finalText}</span>
     </span>
   );
 }

@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { company } from "@/lib/content";
+import { ceo, company } from "@/lib/content";
 import { FadeUp, WordReveal } from "./motion";
-import { ArrowButton, Chip } from "./ui";
+import { Arrow, ArrowButton, Chip } from "./ui";
 
 const field =
   "w-full border-b border-white/15 bg-transparent pb-3 pt-2 text-[15px] text-white outline-none transition-colors duration-300 placeholder:text-white/35 focus:border-accent";
@@ -68,8 +69,49 @@ export default function Contact() {
               Tell us about your space, your vision and your site. Our architects and engineers will get
               back to you to plan the next step.
             </p>
+            <ArrowButton href="/company-profile.pdf" download variant="outline" className="mt-6 min-h-11">
+              Download Company Profile
+            </ArrowButton>
           </FadeUp>
-          <FadeUp delay={0.2} className="mt-10 lg:mt-auto lg:pt-12">
+          <FadeUp delay={0.15} className="mt-8 w-full max-w-[380px]">
+            <div className="overflow-hidden rounded-[8px] bg-white text-ink shadow-2xl shadow-black/30">
+              <div className="flex items-center gap-4 p-4">
+                <div className="relative size-14 shrink-0">
+                  <Image
+                    src={ceo.photo}
+                    alt={ceo.name}
+                    fill
+                    sizes="56px"
+                    className="rounded-full object-cover object-top"
+                  />
+                  <span className="absolute bottom-0.5 right-0.5 size-3 rounded-full border-2 border-white bg-live" />
+                </div>
+                <div>
+                  <p className="text-lg font-medium tracking-[-0.02em]">{ceo.name}</p>
+                  <p className="mono mt-0.5 text-muted-2">{ceo.short}</p>
+                </div>
+              </div>
+              <div className="mono flex items-center justify-between border-t border-line px-4 py-3">
+                <span className="flex items-center gap-1.5 text-live">
+                  <span className="pulse-dot">●</span> On WhatsApp
+                </span>
+                <span className="text-muted">Cairo, Egypt</span>
+              </div>
+              <a
+                href={company.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-stretch bg-ink text-white"
+              >
+                <span className="mono flex flex-1 items-center px-4 py-4 text-[12px]">Book a site visit</span>
+                <span className="relative grid w-14 place-items-center overflow-hidden bg-accent transition-colors duration-300 group-hover:bg-accent-deep">
+                  <Arrow className="transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-[250%]" />
+                  <Arrow className="absolute -translate-x-[250%] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0" />
+                </span>
+              </a>
+            </div>
+          </FadeUp>
+          <FadeUp delay={0.2} className="mt-8">
             <InfoRow
               href={`mailto:${company.emails[0]}`}
               label="Email"
