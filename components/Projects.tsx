@@ -48,7 +48,7 @@ function Card({
         />
         <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/15" />
       </div>
-      <div className="flex items-start justify-between gap-4 pt-4">
+      <div className="flex items-start justify-between gap-4 pt-4 lg:min-h-20">
         <div>
           <h3 className={`font-medium tracking-[-0.03em] ${big ? "text-2xl md:text-[28px]" : "text-xl"}`}>
             {p.title}

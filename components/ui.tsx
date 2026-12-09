@@ -41,6 +41,7 @@ export function ArrowButton({
   variant = "light",
   className = "",
   external = false,
+  download,
   type,
   onClick,
 }: {
@@ -49,6 +50,7 @@ export function ArrowButton({
   variant?: "light" | "dark" | "accent" | "glass" | "outline";
   className?: string;
   external?: boolean;
+  download?: boolean;
   type?: "submit" | "button";
   onClick?: () => void;
 }) {
@@ -81,6 +83,7 @@ export function ArrowButton({
   return (
     <a
       href={href}
+      download={download}
       className={cls}
       onClick={onClick}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

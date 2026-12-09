@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { about, ceo } from "@/lib/content";
+import { about, celestaHillsVillaStat, ceo, emaarVillaStat } from "@/lib/content";
 import { Bar, Counter, FadeUp, ParallaxLayer, WordReveal } from "./motion";
 import { ArrowButton, Chip } from "./ui";
 
@@ -31,8 +31,8 @@ export default function About() {
             <span>Celesta Hills</span>
           </div>
           <p className="mt-6 flex items-start text-[clamp(6rem,11vw,9.5rem)] font-medium leading-[0.85] tracking-[-0.06em]">
-            <Counter to={26} />
-            <span className="text-[0.4em] leading-none text-accent">+</span>
+            <Counter to={celestaHillsVillaStat.value} />
+            <span className="text-[0.4em] leading-none text-accent">{celestaHillsVillaStat.suffix}</span>
           </p>
 
           <div className="mt-10 space-y-5">
@@ -55,9 +55,9 @@ export default function About() {
           <div className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-6">
             <div>
               <p className="text-3xl font-medium tracking-[-0.04em]">
-                <Counter to={12} />
+                <Counter to={emaarVillaStat.value} />{emaarVillaStat.suffix}
               </p>
-              <p className="mono mt-1 text-muted-2">Villas finished for Emaar</p>
+              <p className="mono mt-1 text-muted-2">{emaarVillaStat.label}</p>
             </div>
             <div>
               <p className="text-3xl font-medium tracking-[-0.04em]">

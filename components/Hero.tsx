@@ -1,124 +1,70 @@
+"use client";
+
 import Image from "next/image";
-import { ceo, company, heroStats } from "@/lib/content";
-import { Counter, FadeUp, HeroParallax, WordReveal } from "./motion";
-import { Arrow, ArrowButton, Chip } from "./ui";
+import { useEffect, useState } from "react";
+import HeroFilm from "./HeroFilm";
+import { FadeUp, HeroParallax, WordReveal } from "./motion";
+import { Arrow, ArrowButton } from "./ui";
 
 export default function Hero() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    // Reveal the content promptly even when the poster is still showing.
+    const timeout = window.setTimeout(() => setReady(true), 1000);
+    return () => window.clearTimeout(timeout);
+  }, []);
+
   return (
-    <section id="home" className="p-2">
-      <div className="relative isolate flex min-h-[max(760px,100svh)] flex-col overflow-hidden rounded-[10px] bg-coal text-white">
-        {/* Background image with parallax */}
+    <section id="home" className="h-svh p-2 md:min-h-[34rem]">
+      <div className="relative isolate flex h-full flex-col overflow-hidden rounded-[10px] bg-coal text-white">
         <HeroParallax>
           <Image
             src="/images/ext-villa-night-1.jpg"
-            alt="Modern villa facade at night designed by Concord Plus"
+            alt=""
             fill
             preload
             sizes="100vw"
             className="object-cover"
           />
         </HeroParallax>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/75" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent" />
+        <HeroFilm onPlaying={() => setReady(true)} />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,.94),rgba(0,0,0,.78)_31%,rgba(0,0,0,.22)_55%,transparent_70%)] md:bg-[linear-gradient(to_top,rgba(0,0,0,.78),rgba(0,0,0,.2)_28%,transparent_58%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(0,0,0,.85),rgba(0,0,0,.66)_37%,rgba(0,0,0,.14)_57%,transparent_74%)] md:block" />
 
-        <div className="relative flex flex-1 flex-col px-5 pb-6 pt-32 md:px-8 md:pt-36">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-            <WordReveal
-              as="h1"
-              immediate
-              delay={0.35}
-              className="display max-w-[15ch] text-[clamp(3rem,7.4vw,7rem)]"
-              parts={[
-                { text: "Spaces designed", className: "text-white/55", br: true },
-                { text: "with vision." },
-              ]}
-            />
-            <FadeUp immediate delay={0.9} className="lg:mt-3">
-              <Chip tone="glass">We are {company.name}</Chip>
-            </FadeUp>
-          </div>
-
-          <div className="mt-auto flex flex-col gap-10 pt-16 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-[480px]">
-              <FadeUp immediate delay={1.0}>
-                <p className="text-[17px] leading-[1.45] text-white/80 md:text-lg">
-                  From the first concept sketch to the final handover — interior and exterior design,
-                  high-end finishing, MEP and infrastructure works under one roof.
-                </p>
-              </FadeUp>
-              <FadeUp immediate delay={1.12} className="mt-7 flex flex-wrap gap-3">
-                <ArrowButton href="#contact">Talk to our team</ArrowButton>
-                <ArrowButton href="#work" variant="glass">
-                  View projects
-                </ArrowButton>
-              </FadeUp>
-            </div>
-
-            {/* CEO contact card */}
-            <FadeUp immediate delay={1.3} y={40} className="w-full max-w-[380px]">
-              <div className="overflow-hidden rounded-[8px] bg-white text-ink shadow-2xl shadow-black/30">
-                <div className="flex items-center gap-4 p-4">
-                  <div className="relative size-14 shrink-0">
-                    <Image
-                      src={ceo.photo}
-                      alt={ceo.name}
-                      fill
-                      sizes="56px"
-                      className="rounded-full object-cover object-top"
-                    />
-                    <span className="absolute bottom-0.5 right-0.5 size-3 rounded-full border-2 border-white bg-live" />
-                  </div>
-                  <div>
-                    <p className="text-lg font-medium tracking-[-0.02em]">{ceo.name}</p>
-                    <p className="mono mt-0.5 text-muted-2">{ceo.short}</p>
-                  </div>
-                </div>
-                <div className="mono flex items-center justify-between border-t border-line px-4 py-3">
-                  <span className="flex items-center gap-1.5 text-live">
-                    <span className="pulse-dot">●</span> On WhatsApp
-                  </span>
-                  <span className="text-muted">Cairo, Egypt</span>
-                </div>
-                <a
-                  href={company.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-stretch bg-ink text-white"
-                >
-                  <span className="mono flex flex-1 items-center px-4 py-4 text-[12px]">
-                    Book a site visit
-                  </span>
-                  <span className="relative grid w-14 place-items-center overflow-hidden bg-accent transition-colors duration-300 group-hover:bg-accent-deep">
-                    <Arrow className="transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-[250%]" />
-                    <Arrow className="absolute -translate-x-[250%] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-0" />
-                  </span>
-                </a>
-              </div>
-            </FadeUp>
-          </div>
-
-          {/* Stat strip + ruler */}
-          <FadeUp immediate delay={1.45} y={12} className="mt-10">
-            <div className="mono grid grid-cols-2 gap-x-6 gap-y-3 text-white/55 md:grid-cols-4">
-              {heroStats.map((s) => (
-                <div key={s.label} className="flex items-baseline gap-2">
-                  <span className="text-white">
-                    {"text" in s ? (
-                      s.text
-                    ) : (
-                      <>
-                        <Counter to={s.value!} />
-                        {s.suffix}
-                      </>
-                    )}
-                  </span>
-                  <span>{s.label}</span>
-                </div>
-              ))}
-            </div>
-            <div className="ruler mt-4 text-white" />
+        <div className="relative flex flex-1 flex-col items-start justify-end px-5 pb-24 pt-24 md:justify-center md:px-10 md:py-24 lg:px-12 xl:px-16">
+          <WordReveal
+            as="h1"
+            immediate
+            ready={ready}
+            delay={0.28}
+            className="display text-[clamp(2rem,10.4vw,3.75rem)] md:text-[clamp(2.8rem,4.4vw,5rem)]"
+            parts={[
+              { text: "Spaces designed", br: true },
+              { text: "with vision.", className: "text-white/85" },
+            ]}
+          />
+          <FadeUp immediate ready={ready} delay={0.45} y={10}>
+            <p className="mt-4 text-[15px] text-white/85 md:mt-5 md:text-base">
+              MEP, high-end finishing and infrastructure.
+            </p>
+          </FadeUp>
+          <FadeUp immediate ready={ready} delay={0.6} y={10} className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-7">
+            <ArrowButton href="#contact">Talk to our team</ArrowButton>
+            <a href="#work" className="mono py-2 text-white underline decoration-white/60 underline-offset-4 hover:decoration-white">
+              View projects
+            </a>
           </FadeUp>
         </div>
+
+        <FadeUp immediate ready={ready} delay={0.8} y={6} className="absolute bottom-7 left-10 hidden md:block lg:left-12 xl:left-16">
+          <a href="#highlights" className="mono inline-flex items-center gap-2 py-2 text-white/85 hover:text-white">
+            Scroll
+            <span className="motion-safe:animate-[hero-scroll_2.6s_ease-in-out_infinite]">
+              <Arrow className="rotate-90" />
+            </span>
+          </a>
+        </FadeUp>
       </div>
     </section>
   );
