@@ -69,9 +69,6 @@ export default function Contact() {
               Tell us about your space, your vision and your site. Our architects and engineers will get
               back to you to plan the next step.
             </p>
-            <ArrowButton href="/company-profile.pdf" download variant="outline" className="mt-6 min-h-11">
-              Download Company Profile
-            </ArrowButton>
           </FadeUp>
           <FadeUp delay={0.15} className="mt-8 w-full max-w-[380px]">
             <div className="overflow-hidden rounded-[8px] bg-white text-ink shadow-2xl shadow-black/30">
@@ -147,7 +144,7 @@ export default function Contact() {
           </FadeUp>
         </div>
 
-        <FadeUp delay={0.15}>
+        <FadeUp delay={0.15} className="flex flex-col">
           <form onSubmit={onSubmit} className="grid gap-8 sm:grid-cols-2">
             <label className="block">
               <Label>Full name</Label>
@@ -201,6 +198,18 @@ export default function Contact() {
               </ArrowButton>
             </div>
           </form>
+          <div className="mt-auto flex justify-end pt-8">
+            <a
+              href="/company-profile.pdf"
+              download
+              className="mono inline-flex min-h-11 items-center gap-3 rounded-[6px] bg-accent px-4 py-2 text-ink transition-colors hover:bg-accent-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              Download Company Profile
+              <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+              </svg>
+            </a>
+          </div>
         </FadeUp>
       </div>
     </section>

@@ -94,8 +94,9 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="mono flex flex-col gap-4 border-t border-white/10 px-5 py-5 text-white/45 sm:flex-row sm:items-center sm:justify-between md:px-10">
+        <div className="mono flex flex-col gap-4 border-t border-white/10 px-5 py-5 text-white/45 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between md:px-10">
           <span>© Concord Plus · {company.tagline}</span>
+          <span>Website made by <span className="text-white/80">Arco Studio</span></span>
           <div className="flex gap-6">
             <a href={company.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">
               LinkedIn

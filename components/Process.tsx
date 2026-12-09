@@ -41,10 +41,10 @@ export default function Process() {
       <section aria-label="A word from our CEO" className="relative isolate min-h-[720px] overflow-hidden bg-coal text-white">
         <ParallaxLayer distance={140} zoom={0.1}>
           <Image
-            src="/images/int-cafe-1.jpg"
-            alt="Café interior with textured wall by Concord Plus"
+            src="/images/ceo-villa-interior.webp"
+            alt=""
             fill
-            sizes="100vw"
+            unoptimized
             className="object-cover"
           />
         </ParallaxLayer>

@@ -30,14 +30,18 @@ export default function SiteWork() {
         </FadeUp>
       </div>
 
-      <div className="mt-14 grid gap-8 lg:grid-cols-4">
+      <div className="mt-14 grid gap-8 lg:grid-cols-4 lg:gap-x-2 lg:gap-y-0">
         {groups.map(({ title, project, photos }) => (
-          <section key={project.pkg} aria-label={`${title} — ${project.title}`} className={photos.length > 1 ? "lg:col-span-3" : undefined}>
-            <FadeUp className="mb-4">
+          <section
+            key={project.pkg}
+            aria-label={`${title} — ${project.title}`}
+            className={`lg:row-span-2 lg:grid lg:grid-cols-subgrid lg:grid-rows-subgrid ${photos.length > 1 ? "lg:col-span-3" : ""}`}
+          >
+            <FadeUp className="mb-4 lg:col-span-full">
               <h3 className="display text-2xl">{title}</h3>
               <p className="mono mt-2 text-white/65">{project.ref} · {project.title}</p>
             </FadeUp>
-            <div className={`grid gap-2 ${photos.length > 1 ? "grid-cols-2 lg:grid-cols-3" : "grid-cols-2 lg:grid-cols-1"}`}>
+            <div className="grid grid-cols-2 gap-2 lg:col-span-full lg:grid-cols-subgrid lg:self-start">
               {photos.map(({ image, label, alt }, i) => (
                 <FadeUp key={image} delay={(i % 3) * 0.06}>
                   <div className="group relative aspect-[3/4] overflow-hidden rounded-[8px] bg-coal-2">
