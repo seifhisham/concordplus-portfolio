@@ -28,11 +28,11 @@ export default function Footer() {
         <div className="grid gap-10 px-5 pt-14 sm:grid-cols-2 md:px-10 lg:grid-cols-[1.4fr_0.7fr_1fr_1.2fr]">
           <div>
             <Image
-              src="/images/logo/logo-white.png"
-              alt="Concord Plus — MEP · Finishing · Infra"
-              width={600}
-              height={341}
-              className="h-16 w-auto"
+              src="/images/logo/concord-plus-wordmark.svg"
+              alt="Concord Plus"
+              width={5729}
+              height={755}
+              className="h-auto w-[200px]"
             />
             <p className="mt-5 max-w-[320px] text-[15px] leading-relaxed text-white/60">
               Egyptian construction and design company specialised in MEP works, high-end finishing and

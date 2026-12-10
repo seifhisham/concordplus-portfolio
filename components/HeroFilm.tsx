@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { heroFilm } from "@/lib/content";
 
 const reducedMotion = "(prefers-reduced-motion: reduce)";
@@ -18,9 +18,10 @@ function getSource() {
 }
 
 export default function HeroFilm({ onPlaying }: { onPlaying: () => void }) {
-  const source = useSyncExternalStore(subscribe, getSource, () => null);
+  const source = useSyncExternalStore<string | null | undefined>(subscribe, getSource, () => undefined);
+  const [failedSource, setFailedSource] = useState<string>();
 
-  if (!source) return null;
+  if (source === undefined || source === null || source === failedSource) return null;
 
   return (
     <video
@@ -35,7 +36,7 @@ export default function HeroFilm({ onPlaying }: { onPlaying: () => void }) {
         event.currentTarget.classList.remove("opacity-0");
         onPlaying();
       }}
-      onError={(event) => event.currentTarget.classList.add("opacity-0")}
+      onError={() => setFailedSource(source)}
       className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0"
     />
   );

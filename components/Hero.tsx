@@ -1,16 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import HeroFilm from "./HeroFilm";
-import { FadeUp, HeroParallax, WordReveal } from "./motion";
+import { FadeUp, WordReveal } from "./motion";
 import { Arrow, ArrowButton } from "./ui";
 
 export default function Hero() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    // Reveal the content promptly even when the poster is still showing.
+    // Reveal the content even when the video is slow or unavailable.
     const timeout = window.setTimeout(() => setReady(true), 1000);
     return () => window.clearTimeout(timeout);
   }, []);
@@ -18,16 +17,6 @@ export default function Hero() {
   return (
     <section id="home" className="h-svh p-2 md:min-h-[34rem]">
       <div className="relative isolate flex h-full flex-col overflow-hidden rounded-[10px] bg-coal text-white">
-        <HeroParallax>
-          <Image
-            src="/images/ext-villa-night-1.jpg"
-            alt=""
-            fill
-            preload
-            sizes="100vw"
-            className="object-cover"
-          />
-        </HeroParallax>
         <HeroFilm onPlaying={() => setReady(true)} />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,.94),rgba(0,0,0,.78)_31%,rgba(0,0,0,.22)_55%,transparent_70%)] md:bg-[linear-gradient(to_top,rgba(0,0,0,.78),rgba(0,0,0,.2)_28%,transparent_58%)]" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(0,0,0,.85),rgba(0,0,0,.66)_37%,rgba(0,0,0,.14)_57%,transparent_74%)] md:block" />

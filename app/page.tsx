@@ -11,6 +11,7 @@ import Process from "@/components/Process";
 import Projects from "@/components/Projects";
 import Services from "@/components/Services";
 import SiteWork from "@/components/SiteWork";
+import VisionMission from "@/components/VisionMission";
 import { company } from "@/lib/content";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
         <Highlights />
         <Partners />
         <About />
+        <VisionMission />
         <Services />
         <Projects />
         <Process />

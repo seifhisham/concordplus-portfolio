@@ -74,7 +74,7 @@ body {
   to { transform: translateX(-50%); }
 }
 .marquee-track {
-  animation: marquee 40s linear infinite;
+  animation: marquee 20s linear infinite;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;

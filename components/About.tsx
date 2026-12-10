@@ -67,10 +67,6 @@ export default function About() {
             </div>
           </div>
 
-          <p className="mt-8 text-[15px] leading-relaxed text-muted-2">
-            <span className="text-ink">Vision — </span>
-            {about.vision}
-          </p>
           <div className="mt-8">
             <ArrowButton href="#contact" variant="dark">
               Talk to our team
@@ -90,17 +86,13 @@ export default function About() {
             />
           </ParallaxLayer>
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 p-6 md:flex-row md:items-end md:justify-between md:p-8">
+          <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
             <div className="max-w-[560px]">
               <p className="text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-[1.2] tracking-[-0.02em]">
                 “{ceo.pull}”
               </p>
               <p className="mt-4 text-[15px] text-white/70">{ceo.name}</p>
               <p className="mono mt-1 text-white/50">{ceo.short}</p>
-            </div>
-            <div className="max-w-[300px] rounded-[8px] bg-white/10 p-4 backdrop-blur-md">
-              <p className="mono text-accent">Mission</p>
-              <p className="mt-2 text-[13px] leading-snug text-white/80">{about.mission}</p>
             </div>
           </div>
         </FadeUp>
