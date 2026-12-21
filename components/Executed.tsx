@@ -35,7 +35,7 @@ function ProjectCard({ project, compound }: { project: ExecutedProject; compound
           <ProjectGallery
             title={compound ? `${compound} — ${project.title}` : project.title}
             reference={project.ref}
-            gallery={project.gallery.length ? project.gallery : [{ src: project.image, alt: project.alt }]}
+            gallery={project.gallery}
           />
         </div>
       </div>
@@ -85,7 +85,14 @@ export default function Executed() {
       <section aria-label="Other executed work" className="mt-12">
         <FadeUp><h3 className="display mb-4 text-2xl">Other executed work</h3></FadeUp>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {otherExecutedWork.map((project) => <ProjectCard key={project.title} project={project} />)}
+          {otherExecutedWork.map((project) => (
+            <FadeUp key={project.title} as="article" className="rounded-[10px] bg-white p-5">
+              <Chip>{project.badge}</Chip>
+              <p className="mono mt-5 text-muted-2">{project.ref}</p>
+              <h4 className="mt-3 text-[22px] font-medium leading-tight tracking-[-0.03em]">{project.title}</h4>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted-2">{project.text}</p>
+            </FadeUp>
+          ))}
         </div>
       </section>
     </section>

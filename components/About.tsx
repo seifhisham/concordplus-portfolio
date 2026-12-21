@@ -78,8 +78,8 @@ export default function About() {
         <FadeUp delay={0.1} className="relative min-h-[520px] overflow-hidden rounded-[10px] bg-coal text-white">
           <ParallaxLayer distance={60} zoom={0.06}>
             <Image
-              src="/images/int-living-1.jpg"
-              alt="Double-height living room designed by Concord Plus"
+              src="/images/projects/pkg-48a-45f/glass-balustrade-landing.webp"
+              alt="Tiled upper landing with a glass balustrade around the stair opening"
               fill
               sizes="(min-width: 1024px) 60vw, 100vw"
               className="object-cover"

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { ceo, company } from "@/lib/content";
 import { FadeUp, WordReveal } from "./motion";
@@ -72,21 +71,9 @@ export default function Contact() {
           </FadeUp>
           <FadeUp delay={0.15} className="mt-8 w-full max-w-[380px]">
             <div className="overflow-hidden rounded-[8px] bg-white text-ink shadow-2xl shadow-black/30">
-              <div className="flex items-center gap-4 p-4">
-                <div className="relative size-14 shrink-0">
-                  <Image
-                    src={ceo.photo}
-                    alt={ceo.name}
-                    fill
-                    sizes="56px"
-                    className="rounded-full object-cover object-top"
-                  />
-                  <span className="absolute bottom-0.5 right-0.5 size-3 rounded-full border-2 border-white bg-live" />
-                </div>
-                <div>
-                  <p className="text-lg font-medium tracking-[-0.02em]">{ceo.name}</p>
-                  <p className="mono mt-0.5 text-muted-2">{ceo.short}</p>
-                </div>
+              <div className="p-4">
+                <p className="text-lg font-medium tracking-[-0.02em]">{ceo.name}</p>
+                <p className="mono mt-0.5 text-muted-2">{ceo.short}</p>
               </div>
               <div className="mono flex items-center justify-between border-t border-line px-4 py-3">
                 <span className="flex items-center gap-1.5 text-live">

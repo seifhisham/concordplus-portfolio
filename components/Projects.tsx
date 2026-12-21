@@ -42,6 +42,7 @@ function Card({
         <Image
           src={p.image}
           alt={p.alt}
+          style={{ objectPosition: p.position }}
           fill
           sizes={big ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 40vw, 100vw"}
           className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"

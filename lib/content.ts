@@ -65,7 +65,7 @@ export const services = [
     title: "Architecture & Interior Design",
     text: "Concept design, 3D visualisation, detailed drawings and full construction documents for residential, commercial and hospitality spaces.",
     chips: ["Residential", "Commercial", "Hospitality", "3D Visualisation"],
-    image: "/images/about-sketch.jpg",
+    image: "/images/projects/pkg-48a-45f/glass-staircase-from-entry.webp",
   },
   {
     n: "02",
@@ -97,7 +97,7 @@ export const services = [
     title: "Infrastructure & External Works",
     text: "Roads, water, irrigation and sewage networks, landscaping and external works for new and existing developments.",
     chips: ["Roads", "Water & irrigation", "Sewage", "Landscape"],
-    image: "/images/ext-garden-1.jpg",
+    image: "/images/projects/pkg-49c/glazed-entry-and-access-ramp.webp",
   },
   {
     n: "06",
@@ -105,7 +105,7 @@ export const services = [
     title: "Supervision & Restoration",
     text: "On-site engineering supervision that protects quality and schedule, plus restoration and maintenance of existing buildings.",
     chips: ["Quality control", "Restoration", "Maintenance"],
-    image: "/images/int-living-3.jpg",
+    image: "/images/projects/pkg-49c/daylit-corridor-before-handover.webp",
   },
 ];
 
@@ -114,18 +114,19 @@ export type ProjectCategory = "Residential" | "Commercial" | "Exterior";
 export const projects: {
   title: string;
   category: ProjectCategory;
+  position?: string;
   image: string;
   alt: string;
 }[] = [
-  { title: "Corporate Reception", category: "Commercial", image: "/images/int-reception.jpg", alt: "Corporate reception with marble desk" },
-  { title: "Family Living", category: "Residential", image: "/images/int-living-2.jpg", alt: "Living room with wood panelling" },
-  { title: "Modern Villa — Night View", category: "Exterior", image: "/images/ext-villa-night-2.jpg", alt: "Modern villa facade lit at dusk" },
-  { title: "Marble Lobby", category: "Commercial", image: "/images/int-marble-hall.jpg", alt: "Marble lobby with wooden canopy" },
-  { title: "Master Bedroom", category: "Residential", image: "/images/int-bedroom-1.jpg", alt: "Master bedroom in grey tones" },
-  { title: "Private Villa Facade", category: "Exterior", image: "/images/ext-villa-1.jpg", alt: "Villa facade with wood and stone cladding" },
-  { title: "Bakery & Café", category: "Commercial", image: "/images/int-stair.jpg", alt: "Bakery interior with lit staircase" },
-  { title: "Home Office", category: "Residential", image: "/images/int-office.jpg", alt: "Home office with glass partition" },
-  { title: "Garden & Outdoor Dining", category: "Exterior", image: "/images/ext-garden-2.jpg", alt: "Garden terrace with dining area" },
+  { title: "Lobby Lounge", position: "center 65%", category: "Residential", image: "/images/projects/pkg-49c/sunlit-lobby-lounge.webp", alt: "Sunlit lobby with a curved sofa, potted plant and framed artwork" },
+  { title: "Open-Plan Living Area", category: "Residential", image: "/images/projects/pkg-48a-45f/open-plan-tiled-living-room.webp", alt: "Open-plan room with polished tiles and a bank of glazed doors" },
+  { title: "Corner Villa", category: "Exterior", image: "/images/projects/pkg-56d/villa-corner-elevations.webp", alt: "Corner villa with banded stone-effect cladding and recessed balconies" },
+  { title: "Stone Staircase", category: "Residential", image: "/images/projects/pkg-48a-45f/stone-staircase-and-glass-rail.webp", alt: "Stone staircase with glass rails rising toward a skylight" },
+  { title: "Sports Club Vanity", position: "center 70%", category: "Commercial", image: "/images/projects/pkg-238/three-basin-washroom-vanity.webp", alt: "Floating three-basin vanity with chrome taps and recessed ceiling lights" },
+  { title: "Villa Facades", position: "center 67%", category: "Exterior", image: "/images/projects/pkg-56d/villa-row-finished-facades.webp", alt: "Row of cream villa facades with projecting bays and white trim" },
+  { title: "Sports Club Washrooms", category: "Commercial", image: "/images/projects/pkg-238/washroom-entry-and-cubicles.webp", alt: "Tiled washroom entry with a floating vanity on the left and cubicle openings on the right" },
+  { title: "Wood-Look Flooring", position: "center 80%", category: "Residential", image: "/images/projects/pkg-48a-45f/sunlit-room-with-wood-flooring.webp", alt: "Wood-look flooring in a sunlit room with a wide window overlooking landscaped grounds" },
+  { title: "Glass Balcony", category: "Exterior", image: "/images/projects/pkg-48a-45f/glass-balcony-corner.webp", alt: "Glazed corner balustrade above a tiled balcony overlooking landscaped grounds" },
 ];
 
 export const process = [
@@ -139,7 +140,6 @@ export const ceo = {
   name: "Eng. Emad Zayed",
   role: "Chief Executive Officer, Concord Plus",
   short: "CEO, Concord Plus",
-  photo: "/images/ceo-emad-zayed.jpg",
   quote:
     "Every space we deliver carries our name. From the first drawing to handover, we hold ourselves to one standard — quality that is non-negotiable. That commitment is how we earn the trust of every client and partner we work with.",
   pull: "From the first drawing to handover, we hold ourselves to one standard — quality that is non-negotiable.",
@@ -305,11 +305,11 @@ export const executedCompounds: { title: string; location?: string; packages: Ex
   },
 ];
 
-export const otherExecutedWork: ExecutedProject[] = [
-  { badge: "With Eden", title: "Celesta Hills", ref: `${celestaHillsVillaStat.value}${celestaHillsVillaStat.suffix} villas`, pkg: null, text: `Finishing works handed over to Emaar's clients for ${celestaHillsVillaStat.value}${celestaHillsVillaStat.suffix} villas, plus concealed A/C works for 11 villas.`, image: "/images/fin-marble-1.jpg", alt: "Marble flooring", gallery: [] },
-  { badge: "With Eden", title: "Fountain Side & Village Z3", ref: "5 apartments", pkg: null, text: "Complete finishing works for apartments #203, #302, #503, #403 and #201.", image: "/images/fin-bath.jpg", alt: "Ceramic bathroom", gallery: [] },
-  { badge: "With Eden", title: "Fourteen — Building 5", ref: "Unit G-02", pkg: null, text: "Defects-liability-period (DLP) works in unit G-02.", image: "/images/fin-hall.jpg", alt: "Finished hall", gallery: [] },
-  { badge: "Main contract", title: "Z1 Gates & Fences — UTC", ref: "1,160 m fence", pkg: null, text: "Decorative entrance gates with a 70 m fence, a 180 m equestrian fence around the Polo Club and a 1,160 m rock & steel boundary fence.", image: "/images/fin-ext.jpg", alt: "External interlock works", gallery: [] },
+export const otherExecutedWork = [
+  { badge: "With Eden", title: "Celesta Hills", ref: `${celestaHillsVillaStat.value}${celestaHillsVillaStat.suffix} villas`, text: `Finishing works handed over to Emaar's clients for ${celestaHillsVillaStat.value}${celestaHillsVillaStat.suffix} villas, plus concealed A/C works for 11 villas.` },
+  { badge: "With Eden", title: "Fountain Side & Village Z3", ref: "5 apartments", text: "Complete finishing works for apartments #203, #302, #503, #403 and #201." },
+  { badge: "With Eden", title: "Fourteen — Building 5", ref: "Unit G-02", text: "Defects-liability-period (DLP) works in unit G-02." },
+  { badge: "Main contract", title: "Z1 Gates & Fences — UTC", ref: "1,160 m fence", text: "Decorative entrance gates with a 70 m fence, a 180 m equestrian fence around the Polo Club and a 1,160 m rock & steel boundary fence." },
 ];
 
 export const siteWork: Partial<Record<string, { image: string; label: string; alt: string }[]>> = {

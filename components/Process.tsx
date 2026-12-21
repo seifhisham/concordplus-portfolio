@@ -41,7 +41,7 @@ export default function Process() {
       <section aria-label="A word from our CEO" className="relative isolate min-h-[720px] overflow-hidden bg-coal text-white">
         <ParallaxLayer distance={140} zoom={0.1}>
           <Image
-            src="/images/ceo-villa-interior.webp"
+            src="/images/projects/pkg-48a-45f/living-room-floor-transition.webp"
             alt=""
             fill
             unoptimized
@@ -66,9 +66,6 @@ export default function Process() {
                 “{ceo.quote}”
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3">
-                <span className="relative size-10 overflow-hidden rounded-full">
-                  <Image src={ceo.photo} alt="" fill sizes="40px" className="object-cover object-top" />
-                </span>
                 <span>
                   <span className="block text-[15px]">{ceo.name}</span>
                   <span className="mono block text-white/50">{ceo.role}</span>
