@@ -39,16 +39,6 @@ export const heroStats = [
   { text: "MEP", label: "Finishing · Infrastructure" },
 ];
 
-export const partners = [
-  { name: "Emaar Misr", style: "sans" },
-  { name: "Eden", style: "serif" },
-  { name: "Waterland", style: "sans-light" },
-  { name: "KHARAFI NATIONAL", style: "mono" },
-  { name: "United Engineers", style: "sans" },
-  { name: "Kelany", style: "serif" },
-  { name: "GEOTECH", style: "wide" },
-] as const;
-
 export const about = {
   lead: "From the first sketch to the final key.",
   body: "Concord Plus is an Egyptian construction and design company specialised in MEP works, high-end finishing and infrastructure solutions. Our architects, interior designers and engineers deliver spaces that match each client's needs, vision and site conditions.",

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { IBM_Plex_Mono, Gelasio } from "next/font/google";
 import "./globals.css";
 
 const switzer = localFont({
@@ -13,16 +12,18 @@ const switzer = localFont({
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-plex-mono",
 });
 
-const gelasio = Gelasio({
-  weight: ["400"],
-  style: ["italic"],
-  subsets: ["latin"],
+const gelasio = localFont({
+  src: "./fonts/gelasio-latin-400-italic.woff2",
+  weight: "400",
+  style: "italic",
   variable: "--font-gelasio",
 });
 
