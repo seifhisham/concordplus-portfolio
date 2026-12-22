@@ -125,7 +125,7 @@ export const ceo = {
   short: "CEO, Concord Plus",
   quote:
     "Every space we deliver carries our name. From the first drawing to handover, we hold ourselves to one standard — quality that is non-negotiable. That commitment is how we earn the trust of every client and partner we work with.",
-  pull: "From the first drawing to handover, we hold ourselves to one standard — quality that is non-negotiable.",
+  pull: "If the work falls short of our standards, we fix it before we hand over the keys.",
 };
 
 export type ExecutedProject = {
