@@ -56,7 +56,7 @@ body {
   line-height: 1;
 }
 
-/* Ruler tick strip (highlights + footer CTA) */
+/* Ruler tick strip (footer CTA) */
 .ruler {
   height: 14px;
   background-image:

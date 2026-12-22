@@ -4,7 +4,6 @@ import Executed from "@/components/Executed";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
-import Highlights from "@/components/Highlights";
 import Nav from "@/components/Nav";
 import Partners from "@/components/Partners";
 import Process from "@/components/Process";
@@ -20,7 +19,6 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Highlights />
         <Partners />
         <About />
         <VisionMission />

@@ -11,6 +11,14 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 export default function Nav() {
   const [active, setActive] = useState("#home");
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScroll = () => setScrolled(window.scrollY > 0);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    return () => window.removeEventListener("scroll", updateScroll);
+  }, []);
 
   // Highlight the link of the section currently in view
   useEffect(() => {
@@ -33,7 +41,9 @@ export default function Nav() {
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-0 z-50 flex items-start justify-between gap-3 p-4 md:p-5"
+        className={`fixed inset-x-0 top-0 z-50 flex items-start justify-between gap-3 p-4 md:p-5 motion-safe:transition-[background-color,backdrop-filter] motion-safe:duration-200 ${
+          scrolled ? "bg-white/80 backdrop-blur-lg" : ""
+        }`}
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}

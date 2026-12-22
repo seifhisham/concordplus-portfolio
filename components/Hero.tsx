@@ -47,7 +47,7 @@ export default function Hero() {
         </div>
 
         <FadeUp immediate ready={ready} delay={0.8} y={6} className="absolute bottom-7 left-10 hidden md:block lg:left-12 xl:left-16">
-          <a href="#highlights" className="mono inline-flex items-center gap-2 py-2 text-white/85 hover:text-white">
+          <a href="#partners" className="mono inline-flex items-center gap-2 py-2 text-white/85 hover:text-white">
             Scroll
             <span className="motion-safe:animate-[hero-scroll_2.6s_ease-in-out_infinite]">
               <Arrow className="rotate-90" />

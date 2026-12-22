@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Partners() {
   return (
-    <section aria-labelledby="partner-title" className="border-b border-line px-6 py-10 text-center sm:py-12">
+    <section id="partners" aria-labelledby="partner-title" className="scroll-mt-20 border-b border-line px-6 py-10 text-center sm:py-12">
       <h2 id="partner-title" className="mono mx-auto w-fit rounded-[4px] bg-mist px-2.5 py-1.5">
         Our trusted partner
       </h2>

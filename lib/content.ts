@@ -32,13 +32,6 @@ export const heroFilm = {
   mobile: "/video/concord-blueprint-to-reality-mobile.mp4",
 };
 
-export const heroStats = [
-  celestaHillsVillaStat,
-  emaarVillaStat,
-  { value: 7, suffix: "+", label: "Partner developers" },
-  { text: "MEP", label: "Finishing · Infrastructure" },
-];
-
 export const about = {
   lead: "From the first sketch to the final key.",
   body: "Concord Plus is an Egyptian construction and design company specialised in MEP works, high-end finishing and infrastructure solutions. Our architects, interior designers and engineers deliver spaces that match each client's needs, vision and site conditions.",

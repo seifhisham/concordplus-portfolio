@@ -25,9 +25,9 @@ export default function About() {
 
       <div className="mt-16 grid gap-2 lg:grid-cols-[1fr_1.55fr] md:mt-24">
         {/* Stats card */}
-        <FadeUp className="flex flex-col rounded-[10px] bg-mist p-6 md:p-8">
-          <div className="mono flex justify-between text-muted-2">
-            <span className="text-ink">Villas handed over</span>
+        <FadeUp className="@container flex flex-col rounded-[10px] bg-coal p-6 text-white md:p-8">
+          <div className="mono flex justify-between text-white/70">
+            <span className="text-white">Villas handed over</span>
             <span>Celesta Hills</span>
           </div>
           <p className="mt-6 flex items-start text-[clamp(6rem,11vw,9.5rem)] font-medium leading-[0.85] tracking-[-0.06em]">
@@ -35,40 +35,41 @@ export default function About() {
             <span className="text-[0.4em] leading-none text-accent">{celestaHillsVillaStat.suffix}</span>
           </p>
 
-          <div className="mt-10 space-y-5">
+          <div className="my-10 space-y-5">
             <div>
-              <div className="mono mb-2 flex justify-between">
+              <div className="mono mb-2 flex justify-between gap-3 [&>span:last-child]:shrink-0">
                 <span>Water &amp; irrigation network</span>
                 <span>3,000 m</span>
               </div>
-              <Bar pct={100} className="text-ink" />
+              <Bar pct={100} className="bg-white/15! text-accent" />
             </div>
             <div>
-              <div className="mono mb-2 flex justify-between text-muted-2">
+              <div className="mono mb-2 flex justify-between gap-3 [&>span:last-child]:shrink-0 text-white/70">
                 <span>Rock &amp; steel boundary fence</span>
                 <span>1,160 m</span>
               </div>
-              <Bar pct={38.7} className="text-muted" />
+              <Bar pct={38.7} className="bg-white/15! text-accent" />
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-6">
+          <div className="mt-auto grid grid-cols-2 gap-6 border-t border-white/15 pt-6 @min-[38rem]:grid-cols-[1fr_1fr_auto]">
             <div>
               <p className="text-3xl font-medium tracking-[-0.04em]">
                 <Counter to={emaarVillaStat.value} />{emaarVillaStat.suffix}
               </p>
-              <p className="mono mt-1 text-muted-2">{emaarVillaStat.label}</p>
+              <p className="mono mt-1 text-white/70">{emaarVillaStat.label}</p>
             </div>
             <div>
               <p className="text-3xl font-medium tracking-[-0.04em]">
                 <Counter to={7} />+
               </p>
-              <p className="mono mt-1 text-muted-2">Partner developers</p>
+              <p className="mono mt-1 text-white/70">Partner developers</p>
             </div>
-          </div>
-
-          <div className="mt-8">
-            <ArrowButton href="#contact" variant="dark">
+            <ArrowButton
+              href="#contact"
+              variant="accent"
+              className="col-span-2 min-h-12 justify-between self-center @min-[38rem]:col-span-1"
+            >
               Talk to our team
             </ArrowButton>
           </div>
